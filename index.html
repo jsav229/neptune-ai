@@ -91,5 +91,12 @@ input.addEventListener('input',()=>{input.style.height='auto';input.style.height
 input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(input.value)}});
 document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.prompt;input.focus();send(input.value)}));
 </script>
+  <script src="https://js.puter.com/v2/"></script>
+<script>
+async function askNeptune(message) {
+    const response = await puter.ai.chat(message);
+    return response;
+}
+</script>
 </body>
 </html>
