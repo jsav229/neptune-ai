@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -7,144 +8,899 @@
 <title>Neptune AI — Think beyond</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap');
-:root{color-scheme:dark;--bg:#08090d;--fg:#f4f5fa;--muted:#8e93a4;--line:rgba(255,255,255,.09);--accent:#9caeff}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:'DM Sans',system-ui,sans-serif}
-body{min-height:100vh;overflow-x:hidden}
-body:before{content:"";position:fixed;inset:-35% -15% auto;height:75vh;pointer-events:none;background:radial-gradient(ellipse at 50% 0%,rgba(83,103,220,.18),transparent 62%);z-index:0}
-body:after{content:"";position:fixed;inset:auto -20% -55%;height:75vh;pointer-events:none;background:radial-gradient(ellipse at 50% 100%,rgba(55,79,175,.10),transparent 65%);z-index:0}
-.app{position:relative;z-index:1;min-height:100vh;display:flex;flex-direction:column}
-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(20px,5vw,72px);border-bottom:1px solid rgba(255,255,255,.055);backdrop-filter:blur(18px)}
-.brand{display:flex;align-items:center;gap:12px;font:800 18px 'Manrope',sans-serif;letter-spacing:-.6px}
-.mark{width:35px;height:35px;display:grid;place-items:center;border-radius:50%;position:relative;background:radial-gradient(circle at 35% 30%,#dce4ff 0,#91a6ff 24%,#5369d6 57%,#182044 100%);box-shadow:0 0 28px rgba(119,143,255,.28);color:#11172f;font-size:19px}
-.mark:after{content:"";position:absolute;inset:-4px;border:1px solid rgba(163,180,255,.2);border-radius:50%}
-.header-right{display:flex;align-items:center;gap:17px;color:var(--muted);font-size:12px}
-.status{display:flex;align-items:center;gap:7px}.dot{width:6px;height:6px;border-radius:50%;background:#81d6b1;box-shadow:0 0 10px #81d6b1}
-main{width:min(900px,100%);margin:0 auto;min-height:calc(100vh - 76px);padding:clamp(56px,11vh,112px) 24px 34px;display:flex;flex-direction:column}
-.hero{text-align:center;margin:0 auto 40px;max-width:700px;transition:opacity .25s,transform .25s}
-.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:#9ba9ed;font-weight:700;margin-bottom:22px}
-h1{font:600 clamp(38px,6vw,64px)/1.08 'Manrope',sans-serif;letter-spacing:-2.8px;margin:0 0 18px}
-h1 span{background:linear-gradient(100deg,#fff 15%,#b9c7ff 58%,#8399ff);-webkit-background-clip:text;background-clip:text;color:transparent}
-.subtitle{color:var(--muted);font-size:15px;line-height:1.7;margin:0}
-.spark{font-size:18px;color:#aab8ff;margin:0 0 17px;display:inline-block;text-shadow:0 0 25px #8095ff}
-.suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:9px;margin:30px auto 0}
-.suggestion{border:1px solid rgba(255,255,255,.11);border-radius:999px;background:rgba(255,255,255,.025);color:#c9ccda;padding:10px 15px;font:500 12px 'DM Sans',sans-serif;cursor:pointer;transition:.2s}
-.suggestion:hover{border-color:rgba(157,176,255,.5);background:rgba(125,148,255,.09);color:white;transform:translateY(-2px)}
-.chat-area{width:min(760px,100%);margin:auto auto 0}
-.messages{display:flex;flex-direction:column;gap:22px;padding:0 4px 26px}
-.message{display:flex;gap:13px;align-items:flex-start;animation:rise .25s ease both}
-.message.user{justify-content:flex-end}
-.message .avatar{width:29px;height:29px;flex:0 0 29px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#c2ceff,#6479e6);color:#11172f;font-size:13px;font-weight:800;box-shadow:0 0 18px #8196ff25}
-.bubble{max-width:min(82%,620px);font-size:14px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
-.user .bubble{background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.07);padding:11px 16px;border-radius:20px 20px 5px 20px;color:#f4f5fa}
-.assistant .bubble{padding:3px 0;color:#e0e2ec}
-.composer-wrap{position:sticky;bottom:0;padding:16px 0 0;background:linear-gradient(transparent,rgba(8,9,13,.96) 25%)}
-.composer{display:flex;align-items:flex-end;gap:12px;padding:13px 14px 13px 20px;border-radius:26px;border:1px solid rgba(255,255,255,.13);background:rgba(21,23,33,.82);box-shadow:0 18px 65px rgba(0,0,0,.38),inset 0 1px rgba(255,255,255,.04);backdrop-filter:blur(22px);transition:border-color .2s,box-shadow .2s}
-.composer:focus-within{border-color:rgba(153,171,255,.55);box-shadow:0 18px 65px rgba(0,0,0,.38),0 0 0 4px rgba(128,150,255,.06)}
-textarea{flex:1;min-width:0;resize:none;max-height:160px;min-height:27px;border:0;outline:0;background:transparent;color:var(--fg);font:14px/1.6 'DM Sans',sans-serif;padding:3px 0}
-textarea::placeholder{color:#777e91}
-.send{width:38px;height:38px;flex:0 0 38px;border:0;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#b8c5ff,#8298ff);color:#10162e;font-size:20px;font-weight:700;cursor:pointer;box-shadow:0 4px 20px #8499ff35;transition:transform .2s,filter .2s}
-.send:hover{transform:translateY(-2px);filter:brightness(1.1)}.send:active{transform:scale(.95)}
-.composer-hint{text-align:center;color:#626879;font-size:10px;margin:12px 0 0;letter-spacing:.1px}
-footer{text-align:center;color:#535969;font-size:10px;padding:30px 16px 10px}
-.hidden{display:none!important}
-@keyframes rise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:600px){header{height:64px;padding:0 18px}.header-right{font-size:11px}main{min-height:calc(100vh - 64px);padding:65px 17px 25px}.hero{margin-bottom:30px}h1{letter-spacing:-1.8px}.subtitle{font-size:13px}.suggestions{gap:7px}.suggestion{padding:9px 12px}.composer{border-radius:22px;padding:11px 12px 11px 16px}.bubble{max-width:90%}}
+
+:root {
+  color-scheme: dark;
+  --bg:#08090d;
+  --fg:#f4f5fa;
+  --muted:#8e93a4;
+  --line:rgba(255,255,255,.09);
+  --accent:#9caeff;
+}
+
+* { box-sizing:border-box; }
+
+html,body {
+  margin:0;
+  min-height:100%;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:'DM Sans',sans-serif;
+}
+
+body { min-height:100vh; }
+
+button,textarea,select { font:inherit; }
+
+.app {
+  min-height:100vh;
+  display:flex;
+  position:relative;
+  z-index:1;
+}
+
+.sidebar {
+  width:265px;
+  flex-shrink:0;
+  background:rgba(13,15,23,.96);
+  border-right:1px solid var(--line);
+  padding:22px 15px;
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+}
+
+.brand {
+  display:flex;
+  align-items:center;
+  gap:11px;
+  padding:0 8px;
+  font:800 19px 'Manrope',sans-serif;
+}
+
+.mark {
+  width:35px;
+  height:35px;
+  display:grid;
+  place-items:center;
+  border-radius:50%;
+  background:linear-gradient(145deg,#dce4ff,#5369d6);
+  color:#11172f;
+  box-shadow:0 0 25px #8196ff35;
+}
+
+.new-chat {
+  width:100%;
+  padding:13px;
+  border:1px solid rgba(157,176,255,.25);
+  border-radius:13px;
+  color:white;
+  background:rgba(130,150,255,.10);
+  cursor:pointer;
+  text-align:left;
+}
+
+.new-chat:hover,.chat-item:hover,.side-button:hover {
+  background:rgba(140,160,255,.13);
+}
+
+.section-label {
+  color:#747b90;
+  font-size:10px;
+  letter-spacing:1.7px;
+  font-weight:700;
+  padding:0 9px;
+  text-transform:uppercase;
+}
+
+.history {
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  overflow-y:auto;
+  flex:1;
+}
+
+.chat-item {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 10px;
+  border-radius:10px;
+  color:#c8ccda;
+  font-size:12px;
+  cursor:pointer;
+  border:1px solid transparent;
+}
+
+.chat-item.active {
+  background:rgba(140,160,255,.12);
+  border-color:rgba(140,160,255,.12);
+  color:white;
+}
+
+.chat-title {
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  flex:1;
+}
+
+.chat-delete {
+  border:0;
+  color:#888fa3;
+  background:transparent;
+  cursor:pointer;
+  padding:3px;
+}
+
+.side-bottom {
+  border-top:1px solid var(--line);
+  padding-top:15px;
+}
+
+.side-button {
+  width:100%;
+  border:0;
+  background:transparent;
+  color:#c8ccda;
+  text-align:left;
+  padding:12px 10px;
+  border-radius:10px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.settings {
+  display:none;
+  padding:12px;
+  border:1px solid var(--line);
+  border-radius:13px;
+  background:#151824;
+  gap:12px;
+  flex-direction:column;
+}
+
+.settings.open { display:flex; }
+
+.settings label {
+  font-size:12px;
+  color:#c9cede;
+}
+
+.settings select {
+  width:100%;
+  padding:9px;
+  margin-top:7px;
+  border-radius:8px;
+  border:1px solid var(--line);
+  color:white;
+  background:#202435;
+}
+
+.voice-toggle {
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+
+.main {
+  min-width:0;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  min-height:100vh;
+  background:radial-gradient(ellipse at 50% 0%,rgba(83,103,220,.13),transparent 55%);
+}
+
+header {
+  height:70px;
+  flex-shrink:0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 30px;
+  border-bottom:1px solid var(--line);
+}
+
+.header-title {
+  font:700 15px 'Manrope',sans-serif;
+}
+
+.status {
+  color:#aab0c1;
+  font-size:11px;
+}
+
+.dot {
+  display:inline-block;
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#81d6b1;
+  margin-right:6px;
+}
+
+main {
+  width:min(850px,100%);
+  flex:1;
+  margin:0 auto;
+  padding:55px 25px 25px;
+  display:flex;
+  flex-direction:column;
+}
+
+.hero {
+  text-align:center;
+  margin:auto auto 40px;
+  max-width:700px;
+}
+
+.eyebrow {
+  font-size:11px;
+  letter-spacing:2.5px;
+  color:#9ba9ed;
+  font-weight:700;
+  margin-bottom:22px;
+}
+
+h1 {
+  font:600 clamp(38px,6vw,62px)/1.1 'Manrope',sans-serif;
+  letter-spacing:-2.5px;
+  margin:0 0 18px;
+}
+
+h1 span {
+  background:linear-gradient(100deg,#fff,#b9c7ff,#8399ff);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+.subtitle {
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.7;
+}
+
+.suggestions {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+  margin-top:28px;
+}
+
+.suggestion {
+  border:1px solid var(--line);
+  border-radius:30px;
+  background:#ffffff08;
+  color:#c9ccda;
+  padding:10px 14px;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.suggestion:hover {
+  background:#8196ff18;
+  border-color:#9caeff77;
+}
+
+.chat-area {
+  width:100%;
+  margin-top:auto;
+}
+
+.messages {
+  display:flex;
+  flex-direction:column;
+  gap:22px;
+  padding:15px 4px 25px;
+}
+
+.message {
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  animation:rise .2s ease;
+}
+
+.message.user { justify-content:flex-end; }
+
+.avatar {
+  width:29px;
+  height:29px;
+  flex-shrink:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:linear-gradient(145deg,#c2ceff,#6479e6);
+  color:#11172f;
+  font-weight:800;
+}
+
+.bubble {
+  max-width:85%;
+  font-size:14px;
+  line-height:1.7;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+
+.user .bubble {
+  background:#ffffff12;
+  border:1px solid var(--line);
+  padding:11px 16px;
+  border-radius:19px 19px 5px 19px;
+}
+
+.assistant .bubble {
+  padding:3px 0;
+  color:#e0e2ec;
+}
+
+.composer-wrap {
+  position:sticky;
+  bottom:0;
+  padding-top:15px;
+  background:linear-gradient(transparent,#08090d 25%);
+}
+
+.composer {
+  display:flex;
+  align-items:flex-end;
+  gap:10px;
+  padding:12px 13px 12px 18px;
+  border-radius:25px;
+  border:1px solid rgba(255,255,255,.13);
+  background:#151721e8;
+  box-shadow:0 15px 55px #0008;
+}
+
+.composer:focus-within {
+  border-color:#9caeff77;
+}
+
+textarea {
+  flex:1;
+  min-width:0;
+  resize:none;
+  max-height:150px;
+  min-height:27px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:white;
+  font:14px/1.6 'DM Sans',sans-serif;
+}
+
+textarea::placeholder { color:#777e91; }
+
+.send,.mic {
+  width:38px;
+  height:38px;
+  flex-shrink:0;
+  border:0;
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  cursor:pointer;
+}
+
+.send {
+  background:linear-gradient(145deg,#b8c5ff,#8298ff);
+  color:#10162e;
+  font-size:20px;
+  font-weight:700;
+}
+
+.mic {
+  background:#ffffff10;
+  color:white;
+  font-size:16px;
+  border:1px solid var(--line);
+}
+
+.mic.listening {
+  background:#a33e52;
+  box-shadow:0 0 18px #e45c7555;
+}
+
+.composer-hint {
+  text-align:center;
+  color:#626879;
+  font-size:10px;
+  margin:11px 0 0;
+}
+
+.message-tools {
+  display:flex;
+  gap:8px;
+  margin-top:8px;
+}
+
+.message-tools button {
+  border:1px solid var(--line);
+  background:#ffffff08;
+  color:#aab4d9;
+  padding:5px 9px;
+  border-radius:8px;
+  font-size:11px;
+  cursor:pointer;
+}
+
+.mobile-menu { display:none; }
+
+.hidden { display:none!important; }
+
+@keyframes rise {
+  from { opacity:0; transform:translateY(7px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:700px) {
+  .sidebar {
+    position:fixed;
+    z-index:10;
+    top:0;
+    bottom:0;
+    left:0;
+    transform:translateX(-100%);
+    transition:transform .25s;
+    box-shadow:15px 0 40px #0008;
+  }
+
+  .sidebar.open { transform:translateX(0); }
+
+  header { padding:0 17px; }
+
+  .mobile-menu {
+    display:block;
+    border:1px solid var(--line);
+    background:#ffffff0b;
+    color:white;
+    border-radius:9px;
+    padding:8px 11px;
+    cursor:pointer;
+    margin-right:12px;
+  }
+
+  .header-left {
+    display:flex;
+    align-items:center;
+  }
+
+  main { padding:45px 16px 20px; }
+
+  h1 { letter-spacing:-1.8px; }
+
+  .bubble { max-width:90%; }
+}
 </style>
 </head>
+
 <body>
 <div class="app">
-<header>
-  <div class="brand"><div class="mark">✦</div><span>neptune<span style="color:#9eafff">.</span></span></div>
-  <div class="header-right"><span class="status"><i class="dot"></i> Preview</span></div>
-</header>
-<main>
-  <section class="hero" id="hero">
-    <div class="spark">✧ &nbsp; YOUR SPACE TO THINK BIGGER &nbsp; ✧</div>
-    <h1>What’s on your <span>mind?</span></h1>
-    <p class="subtitle">A little curiosity can take you anywhere.<br>Ask Neptune anything and explore what’s possible.</p>
-    <div class="suggestions">
-      <button class="suggestion" data-prompt="Explain something complicated in a simple way">✦ Explain something</button>
-      <button class="suggestion" data-prompt="Help me brainstorm a creative project">✧ Brainstorm ideas</button>
-      <button class="suggestion" data-prompt="Teach me something interesting">↗ Learn something new</button>
+
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="mark">✦</div>
+    <span>neptune<span style="color:#9eafff">.</span></span>
+  </div>
+
+  <button class="new-chat" id="newChat">＋ &nbsp; New Chat</button>
+
+  <div class="section-label">Your conversations</div>
+  <div class="history" id="history"></div>
+
+  <div class="side-bottom">
+    <button class="side-button" id="settingsButton">⚙ &nbsp; Voice settings</button>
+
+    <div class="settings" id="settings">
+      <label>
+        Voice for Neptune
+        <select id="voiceSelect">
+          <option value="">Loading voices...</option>
+        </select>
+      </label>
+
+      <label class="voice-toggle">
+        <input type="checkbox" id="speakToggle">
+        Read replies aloud
+      </label>
+
+      <button class="side-button" id="testVoice">▶ Test voice</button>
+      <button class="side-button" id="stopVoice">■ Stop speaking</button>
     </div>
-  </section>
-  <section class="chat-area">
-    <div class="messages" id="messages" aria-live="polite"></div>
-    <div class="composer-wrap">
-      <form class="composer" id="chatForm">
-        <textarea id="prompt" rows="1" placeholder="Message Neptune..." aria-label="Message Neptune"></textarea>
-        <button class="send" type="submit" aria-label="Send message">↑</button>
-      </form>
-      <div class="composer-hint">↵ Enter to send · Shift + Enter for a new line</div>
+  </div>
+</aside>
+
+<section class="main">
+  <header>
+    <div class="header-left">
+      <button class="mobile-menu" id="menuButton">☰</button>
+      <div class="header-title">Neptune AI</div>
     </div>
-  </section>
-  <footer>Neptune AI is an early preview. Connect an AI model to unlock real conversations.</footer>
-</main>
+    <div class="status"><span class="dot"></span> Online preview</div>
+  </header>
+
+  <main>
+    <section class="hero" id="hero">
+      <div class="eyebrow">✧ &nbsp; YOUR SPACE TO THINK BIGGER &nbsp; ✧</div>
+      <h1>What's on your <span>mind?</span></h1>
+      <p class="subtitle">
+        A little curiosity can take you anywhere.<br>
+        Ask Neptune anything and explore what's possible.
+      </p>
+
+      <div class="suggestions">
+        <button class="suggestion" data-prompt="Explain something complicated in a simple way">✦ Explain something</button>
+        <button class="suggestion" data-prompt="Help me brainstorm a creative project">✧ Brainstorm ideas</button>
+        <button class="suggestion" data-prompt="Teach me something interesting">↗ Learn something new</button>
+      </div>
+    </section>
+
+    <section class="chat-area">
+      <div class="messages" id="messages" aria-live="polite"></div>
+
+      <div class="composer-wrap">
+        <form class="composer" id="chatForm">
+          <textarea id="prompt" rows="1" placeholder="Message Neptune..." aria-label="Message Neptune"></textarea>
+          <button class="mic" type="button" id="micButton" title="Speak">🎙</button>
+          <button class="send" type="submit" aria-label="Send message">↑</button>
+        </form>
+        <div class="composer-hint">Enter to send · Shift + Enter for a new line</div>
+      </div>
+    </section>
+  </main>
+</section>
 </div>
+
 <script src="https://js.puter.com/v2/"></script>
 <script>
 const form = document.getElementById('chatForm');
 const input = document.getElementById('prompt');
 const messages = document.getElementById('messages');
 const hero = document.getElementById('hero');
+const historyBox = document.getElementById('history');
+const sidebar = document.getElementById('sidebar');
 
-function addMessage(text, role) {
-    const row = document.createElement('div');
-    row.className = 'message ' + role;
+let chats = [];
+let currentChatId = null;
+let recognition = null;
 
-    if (role === 'assistant') {
-        const avatar = document.createElement('div');
-        avatar.className = 'avatar';
-        avatar.textContent = '✦';
-        row.appendChild(avatar);
-    }
-
-    const bubble = document.createElement('div');
-    bubble.className = 'bubble';
-    bubble.textContent = text;
-    row.appendChild(bubble);
-    messages.appendChild(row);
-    return bubble;
+function saveChats() {
+  localStorage.setItem('neptune-chats', JSON.stringify(chats));
 }
+
+function makeId() {
+  return Date.now().toString() + Math.random().toString(16).slice(2);
+}
+
+function newChat() {
+  const chat = {
+    id: makeId(),
+    title: 'New conversation',
+    messages: []
+  };
+
+  chats.unshift(chat);
+  currentChatId = chat.id;
+  saveChats();
+  renderHistory();
+  renderChat();
+  sidebar.classList.remove('open');
+}
+
+function currentChat() {
+  return chats.find(chat => chat.id === currentChatId);
+}
+
+function renderHistory() {
+  historyBox.innerHTML = '';
+
+  chats.forEach(chat => {
+    const row = document.createElement('div');
+    row.className = 'chat-item' + (chat.id === currentChatId ? ' active' : '');
+
+    const title = document.createElement('span');
+    title.className = 'chat-title';
+    title.textContent = '▤  ' + chat.title;
+    title.addEventListener('click', () => {
+      currentChatId = chat.id;
+      renderHistory();
+      renderChat();
+      sidebar.classList.remove('open');
+    });
+
+    const rename = document.createElement('button');
+    rename.className = 'chat-delete';
+    rename.textContent = '✎';
+    rename.title = 'Rename chat';
+    rename.addEventListener('click', () => {
+      const newTitle = prompt('Name this conversation:', chat.title);
+      if (newTitle && newTitle.trim()) {
+        chat.title = newTitle.trim();
+        saveChats();
+        renderHistory();
+      }
+    });
+
+    const remove = document.createElement('button');
+    remove.className = 'chat-delete';
+    remove.textContent = '×';
+    remove.title = 'Delete chat';
+    remove.addEventListener('click', () => {
+      if (!confirm('Delete this conversation?')) return;
+      chats = chats.filter(item => item.id !== chat.id);
+
+      if (currentChatId === chat.id) {
+        if (chats.length) {
+          currentChatId = chats[0].id;
+        } else {
+          newChat();
+          return;
+        }
+      }
+
+      saveChats();
+      renderHistory();
+      renderChat();
+    });
+
+    row.append(title, rename, remove);
+    historyBox.appendChild(row);
+  });
+}
+
+function renderChat() {
+  messages.innerHTML = '';
+  const chat = currentChat();
+  if (!chat) return;
+
+  hero.classList.toggle('hidden', chat.messages.length > 0);
+
+  chat.messages.forEach(message => {
+    addMessage(message.text, message.role, false);
+  });
+}
+
+function addMessage(text, role, save = true) {
+  const row = document.createElement('div');
+  row.className = 'message ' + role;
+
+  if (role === 'assistant') {
+    const avatar = document.createElement('div');
+    avatar.className = 'avatar';
+    avatar.textContent = '✦';
+    row.appendChild(avatar);
+  }
+
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  row.appendChild(bubble);
+
+  if (role === 'assistant' && text !== 'Thinking...') {
+    const tools = document.createElement('div');
+    tools.className = 'message-tools';
+
+    const speakButton = document.createElement('button');
+    speakButton.textContent = '▶ Read aloud';
+    speakButton.addEventListener('click', () => speak(text));
+
+    tools.appendChild(speakButton);
+    bubble.appendChild(tools);
+  }
+
+  messages.appendChild(row);
+
+  if (save) {
+    const chat = currentChat();
+    if (chat) {
+      chat.messages.push({ text, role });
+      saveChats();
+    }
+  }
+
+  return bubble;
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) {
+    alert('Speech is not supported in this browser.');
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const utterance = new SpeechSynthesisUtterance(text);
+  const selectedVoice = document.getElementById('voiceSelect').value;
+  const voices = speechSynthesis.getVoices();
+  const voice = voices.find(item => item.name === selectedVoice);
+
+  if (voice) utterance.voice = voice;
+
+  utterance.rate = 1;
+  utterance.pitch = 1;
+  speechSynthesis.speak(utterance);
+}
+
+function loadVoices() {
+  const select = document.getElementById('voiceSelect');
+  const voices = speechSynthesis.getVoices();
+
+  if (!voices.length) return;
+
+  select.innerHTML = '';
+
+  voices.forEach(voice => {
+    const option = document.createElement('option');
+    option.value = voice.name;
+    option.textContent = voice.name + ' (' + voice.lang + ')';
+    select.appendChild(option);
+  });
+
+  const savedVoice = localStorage.getItem('neptune-voice');
+  if (savedVoice && voices.some(v => v.name === savedVoice)) {
+    select.value = savedVoice;
+  }
+}
+
+if ('speechSynthesis' in window) {
+  loadVoices();
+  speechSynthesis.onvoiceschanged = loadVoices;
+}
+
+document.getElementById('voiceSelect').addEventListener('change', event => {
+  localStorage.setItem('neptune-voice', event.target.value);
+});
+
+document.getElementById('speakToggle').checked =
+  localStorage.getItem('neptune-speak') === 'true';
+
+document.getElementById('speakToggle').addEventListener('change', event => {
+  localStorage.setItem('neptune-speak', event.target.checked);
+});
+
+document.getElementById('settingsButton').addEventListener('click', () => {
+  document.getElementById('settings').classList.toggle('open');
+});
+
+document.getElementById('testVoice').addEventListener('click', () => {
+  speak('Hello! I am Neptune. What would you like to explore today?');
+});
+
+document.getElementById('stopVoice').addEventListener('click', () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+});
+
+document.getElementById('newChat').addEventListener('click', newChat);
+
+document.getElementById('menuButton').addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+});
 
 async function send(value) {
-    value = value.trim();
-    if (!value) return;
+  value = value.trim();
+  if (!value) return;
 
-    hero.classList.add('hidden');
-    addMessage(value, 'user');
-    input.value = '';
+  if (!currentChatId) newChat();
 
-    const reply = addMessage('Thinking...', 'assistant');
+  const chat = currentChat();
+  if (!chat) return;
 
-    try {
-        const response = await puter.ai.chat(value);
-        reply.textContent =
-            typeof response === 'string'
-            ? response
-            : response.message?.content || JSON.stringify(response);
-    } catch (error) {
-        console.error(error);
-        reply.textContent = 'Neptune could not connect. Please try again.';
+  hero.classList.add('hidden');
+
+  if (chat.messages.length === 0) {
+    chat.title = value.length > 28 ? value.slice(0, 28) + '…' : value;
+    renderHistory();
+  }
+
+  addMessage(value, 'user');
+  input.value = '';
+
+  const reply = addMessage('Thinking...', 'assistant', false);
+
+  try {
+    const response = await puter.ai.chat(value);
+    const answer = typeof response === 'string'
+      ? response
+      : response.message?.content || JSON.stringify(response);
+
+    reply.textContent = answer;
+
+    chat.messages.push({ text: answer, role: 'assistant' });
+    saveChats();
+
+    const tools = document.createElement('div');
+    tools.className = 'message-tools';
+
+    const readButton = document.createElement('button');
+    readButton.textContent = '▶ Read aloud';
+    readButton.addEventListener('click', () => speak(answer));
+    tools.appendChild(readButton);
+    reply.appendChild(tools);
+
+    if (document.getElementById('speakToggle').checked) {
+      speak(answer);
     }
+  } catch (error) {
+    console.error(error);
+    reply.textContent = 'Neptune could not connect. Please try again.';
+  }
 }
 
-form.addEventListener('submit', function(event) {
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  send(input.value);
+});
+
+document.querySelectorAll('.suggestion').forEach(button => {
+  button.addEventListener('click', () => send(button.dataset.prompt));
+});
+
+input.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && !event.shiftKey) {
     event.preventDefault();
-    send(input.value);
+    form.requestSubmit();
+  }
 });
 
-document.querySelectorAll('.suggestion').forEach(btn => {
-    btn.addEventListener('click', () => send(btn.dataset.prompt));
-});
+// Voice input
+const SpeechRecognition =
+  window.SpeechRecognition || window.webkitSpeechRecognition;
 
-input.addEventListener('keydown', function(event) {
-    if (event.key === 'Enter' && !event.shiftKey) {
-        event.preventDefault();
-        form.requestSubmit();
+const micButton = document.getElementById('micButton');
+
+if (SpeechRecognition) {
+  recognition = new SpeechRecognition();
+  recognition.lang = 'en-CA';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+
+  recognition.onstart = () => micButton.classList.add('listening');
+
+  recognition.onend = () => micButton.classList.remove('listening');
+
+  recognition.onresult = event => {
+    const spokenWords = event.results[0][0].transcript;
+    input.value = spokenWords;
+    input.focus();
+  };
+
+  recognition.onerror = event => {
+    micButton.classList.remove('listening');
+    console.log('Microphone error:', event.error);
+  };
+
+  micButton.addEventListener('click', () => {
+    try {
+      recognition.start();
+    } catch (error) {
+      recognition.stop();
     }
-});
+  });
+} else {
+  micButton.addEventListener('click', () => {
+    alert('Voice typing is not supported in this browser. Try Chrome.');
+  });
+}
+
+// Restore saved conversations
+try {
+  chats = JSON.parse(localStorage.getItem('neptune-chats')) || [];
+} catch {
+  chats = [];
+}
+
+if (chats.length) {
+  currentChatId = chats[0].id;
+  renderHistory();
+  renderChat();
+} else {
+  newChat();
+}
 </script>
 </body>
 </html>
