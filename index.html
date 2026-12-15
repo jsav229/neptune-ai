@@ -85,10 +85,26 @@ footer{text-align:center;color:#535969;font-size:10px;padding:30px 16px 10px}
 <script>
 const form=document.getElementById('chatForm'),input=document.getElementById('prompt'),messages=document.getElementById('messages'),hero=document.getElementById('hero');
 function addMessage(text,role){const row=document.createElement('div');row.className='message '+role;if(role==='assistant'){const avatar=document.createElement('div');avatar.className='avatar';avatar.textContent='✦';row.appendChild(avatar)}const bubble=document.createElement('div');bubble.className='bubble';bubble.textContent=text;row.appendChild(bubble);messages.appendChild(row);return row}
-function send(value){value=value.trim();if(!value)return;hero.classList.add('hidden');addMessage(value,'user');input.value='';input.style.height='auto';addMessage('Neptune’s chat interface is ready. The AI brain is the next step — once we connect a model, I’ll be able to answer your messages for real.','assistant');}
-form.addEventListener('submit',e=>{e.preventDefault();send(input.value)});
-input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,160)+'px'});
-input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send(input.value)}});
+async function send(value){
+    value = value.trim();
+    if(!value) return;
+
+    hero.classList.add('hidden');
+    addMessage(value,'user');
+    input.value = '';
+    input.style.height = 'auto';
+
+    const loading = addMessage('Thinking...','assistant');
+
+    try {
+        const response = await puter.ai.chat(value);
+
+        loading.textContent = response.message?.content || response;
+    } catch(error) {
+        loading.textContent = 'Sorry, Neptune had trouble connecting. Please try again.';
+        console.error(error);
+    }
+}
 document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>{input.value=btn.dataset.prompt;input.focus();send(input.value)}));
 </script>
   <script src="https://js.puter.com/v2/"></script>
